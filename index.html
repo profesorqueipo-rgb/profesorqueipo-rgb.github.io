@@ -61,8 +61,6 @@ h1{font-family:var(--f-title);font-weight:400;font-size:clamp(38px,7vw,64px);lin
 .buscar svg{width:18px;height:18px;flex:none;color:var(--gold)}
 .buscar input{font:inherit;color:var(--ink);background:transparent;border:none;outline:none;min-width:0;flex:1;padding:4px 0}
 .buscar kbd{font-family:var(--f-body);font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
-.perfil{font-size:16px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
-.perfil:hover{color:var(--ink)}
 @media (max-width:620px){header .dentro{grid-template-columns:1fr;padding:22px 20px 18px;justify-items:start}.trisquel{width:84px;height:84px}.buscar kbd{display:none}}
 
 /* índice */
@@ -142,7 +140,6 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
           <input id="q" type="search" placeholder="Buscar repositoriu…" autocomplete="off" aria-label="Buscar repositoriu">
           <kbd>/</kbd>
         </label>
-        <a class="perfil" id="perfil" href="https://github.com/" hidden>ver el mio perfil de GitHub ↗</a>
       </div>
     </div>
   </div>
@@ -163,6 +160,7 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
   <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">1u ESO</span><h2>Matemátiques</h2></div></div>
   <ul class="rejilla">
     <li><div class="repo destacado" data-repo="apuntes"><span class="tipo">apuntes</span><a class="abrir" href="/apuntes/#eso1">Apuntes · cursu completu</a><p class="desc">UP1 a UP4: númberos, proporcionalidá, álxebra y xeometría, en web y PDF.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
+    <li><div class="repo" data-repo="apuntes"><span class="tipo">infografíes</span><a class="abrir" href="/apuntes/revision-1eso-matematicas-infografia-curso-completo.html">Infografíes · un tema en cada llámina</a><p class="desc">El resume de cada tema nuna fueya A4, en web y PDF. En revisión.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="apuntes"><span class="tipo">exercicios</span><a class="abrir" href="/apuntes/1eso-matematicas-coleccion.html">Colección d'exercicios</a><p class="desc">Exercicios por tema con soluciones, en web y PDF.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="apuntes"><span class="tipo">exercicios</span><a class="abrir" href="/apuntes/#eso1">Cuadernillos UP1 a UP4</a><p class="desc">Apuntes y exercicios de cada unidá pa trabayar en clase.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
   </ul>
@@ -172,6 +170,7 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
   <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">4u ESO</span><h2>Matemátiques B</h2></div></div>
   <ul class="rejilla">
     <li><div class="repo destacado" data-repo="apuntes"><span class="tipo">apuntes</span><a class="abrir" href="/apuntes/#eso4">Apuntes · cursu completu</a><p class="desc">Les tres evaluaciones, colección d'exercicios y cuadernillu, en web y PDF.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
+    <li><div class="repo" data-repo="apuntes"><span class="tipo">infografíes</span><a class="abrir" href="/apuntes/revision-4eso-matematicas-b-infografia-curso-completo.html">Infografíes · un tema en cada llámina</a><p class="desc">El resume de cada tema nuna fueya A4, en web y PDF. En revisión.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="potencias"><span class="tipo">práutica</span><a class="abrir" href="/potencias/">Potencies</a><p class="desc">Potencies. 4u ESO</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="radicales"><span class="tipo">práutica</span><a class="abrir" href="/radicales/">Radicales</a><p class="desc">Exercicios con radicales.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="logaritmos"><span class="tipo">práutica</span><a class="abrir" href="/logaritmos/">Logaritmos</a><p class="desc">Práutica de logaritmos. 4u ESO</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
@@ -183,6 +182,7 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
   <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">1u Bachilleratu</span><h2>Matemátiques I</h2></div></div>
   <ul class="rejilla">
     <li><div class="repo destacado" data-repo="apuntes"><span class="tipo">apuntes</span><a class="abrir" href="/apuntes/#mat1">Apuntes · cursu completu</a><p class="desc">UP1 a UP4: álxebra y trigonometría, xeometría, funciones y probabilidá, en web y PDF.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
+    <li><div class="repo" data-repo="apuntes"><span class="tipo">infografíes</span><a class="abrir" href="/apuntes/revision-1bach-matematicas-i-infografia-curso-completo.html">Infografíes · un tema en cada llámina</a><p class="desc">El resume de cada tema nuna fueya A4, en web y PDF. En revisión.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
   </ul>
 </section>
 
@@ -190,6 +190,7 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
   <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">2u Bachilleratu</span><h2>Matemátiques II</h2></div></div>
   <ul class="rejilla">
     <li><div class="repo destacado" data-repo="apuntes"><span class="tipo">apuntes</span><a class="abrir" href="/apuntes/#mat2">Apuntes · cursu completu</a><p class="desc">UP1 a UP4: álxebra, xeometría, probabilidá y análisis, en web y PDF.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
+    <li><div class="repo" data-repo="apuntes"><span class="tipo">infografíes</span><a class="abrir" href="/apuntes/revision-2bach-matematicas-ii-infografia-curso-completo.html">Infografíes · un tema en cada llámina</a><p class="desc">El resume de cada tema nuna fueya A4, en web y PDF. En revisión.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="apuntes"><span class="tipo">exercicios</span><a class="abrir" href="/apuntes/2bach-matematicas-ii-libro.html">Exercicios del llibru</a><p class="desc">Los 339 exercicios de «Unas matemáticas para todos» agrupaos per temes, cola solución del llibru.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="determinantes"><span class="tipo">práutica</span><a class="abrir" href="/determinantes/">Determinantes</a><p class="desc">Práutica d'operaciones, cálculos y propiedaes de los determinantes.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
   </ul>
@@ -199,6 +200,7 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
   <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">2u Bachilleratu</span><h2>Matemátiques CCSS II</h2></div></div>
   <ul class="rejilla">
     <li><div class="repo destacado" data-repo="apuntes"><span class="tipo">apuntes</span><a class="abrir" href="/apuntes/#ccss2">Apuntes · cursu completu</a><p class="desc">Les tres evaluaciones, cola combinatoria incluyida, en web y PDF.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
+    <li><div class="repo" data-repo="apuntes"><span class="tipo">infografíes</span><a class="abrir" href="/apuntes/revision-2bach-matematicas-ccss-ii-infografia-curso-completo.html">Infografíes · un tema en cada llámina</a><p class="desc">El resume de cada tema nuna fueya A4, en web y PDF. En revisión.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="REPASO_PAU_CCSS"><span class="tipo">repasu</span><a class="abrir" href="/REPASO_PAU_CCSS/">Repasu PAU</a><p class="desc">Preparación de la prueba d'accesu a la universidá.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="determinantes"><span class="tipo">práutica</span><a class="abrir" href="/determinantes/">Determinantes</a><p class="desc">Práutica d'operaciones, cálculos y propiedaes de los determinantes.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
     <li><div class="repo" data-repo="apuntes"><span class="tipo">práutica</span><a class="abrir" href="/apuntes/practica-combinatoria.html">Llaboratoriu de combinatoria</a><p class="desc">25 exercicios autoevaluables en 5 niveles: factoriales, tipos d'agrupación, con y ensin repetición, combinatorios y probabilidá.</p><div class="pie-repo"><span class="fecha"></span><a class="codigo" hidden>códigu</a></div></div></li>
@@ -260,9 +262,6 @@ footer .lema{font-family:var(--f-title);font-size:20px;color:var(--green)}
   });
 
   if (!usuario) return;   // abierta en local: sin datos de GitHub
-
-  var perfil = document.getElementById('perfil');
-  perfil.href = 'https://github.com/' + usuario; perfil.hidden = false;
 
   var UDS = [[31536000,'añu','años'],[2592000,'mes','meses'],[604800,'selmana','selmanes'],[86400,'día','díes'],[3600,'hora','hores'],[60,'minutu','minutos']];
   function haceCuanto(fecha){
