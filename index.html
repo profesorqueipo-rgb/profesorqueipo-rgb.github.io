@@ -61,7 +61,7 @@ h1{font-family:var(--f-title);font-weight:400;font-size:clamp(38px,7vw,64px);lin
 .buscar svg{width:18px;height:18px;flex:none;color:var(--gold)}
 .buscar input{font:inherit;color:var(--ink);background:transparent;border:none;outline:none;min-width:0;flex:1;padding:4px 0}
 .buscar kbd{font-family:var(--f-body);font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
-@media (max-width:620px){header .dentro{grid-template-columns:1fr;padding:22px 20px 18px;justify-items:start}.trisquel{width:84px;height:84px}.buscar kbd{display:none}}
+@media (max-width:620px){header .dentro{grid-template-columns:1fr;padding:22px 20px 18px;justify-items:start}header .dentro>div{max-width:100%;min-width:0}.buscar{flex-basis:200px}header h1{font-size:clamp(30px,10.2vw,38px)}.trisquel{width:84px;height:84px}.buscar kbd{display:none}}
 
 /* índice */
 .indice{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;padding:12px 0 10px;background:var(--bg)}
