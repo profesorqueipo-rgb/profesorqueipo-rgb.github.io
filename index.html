@@ -111,6 +111,31 @@ header .dentro>.texto{grid-area:texto}
 @media (max-width:820px){.avatar{width:120px;height:120px}}
 @media (max-width:620px){header .dentro{grid-template-columns:auto 1fr;grid-template-areas:"tri ava" "texto texto"}
   .avatar{width:96px;height:96px;justify-self:end}}
+
+/* clases de güei */
+#hoy .dia{background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--acc);border-radius:3px 3px 4px 4px;box-shadow:0 4px 14px var(--shadow);padding:12px 16px 14px}
+#hoy .barra{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#hoy .fecha-dia{flex:1;min-width:0;font-size:22px;font-weight:700;line-height:1.2}
+#hoy .fecha-dia small{display:block;font-size:15px;font-weight:400;font-style:italic;color:var(--muted)}
+#hoy button{font:inherit;font-size:16px;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;cursor:pointer;min-height:34px}
+#hoy button:hover{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+#hoy button:disabled{opacity:.35;cursor:default}
+#hoy button.flecha{width:38px;padding:0;font-size:20px;line-height:1}
+#hoy .lista{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+#hoy .ses{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 12px;padding:10px 0 0;border-top:1.5px dashed var(--line)}
+#hoy .ses:first-child{border-top:0;padding-top:0}
+#hoy .hora{font-weight:700;font-size:20px;color:var(--acc);line-height:1.25}
+#hoy .grupo{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc)}
+#hoy .tit{font-size:20px;font-weight:700;line-height:1.25}
+#hoy .sub{font-size:16.5px;line-height:1.35;color:var(--muted);margin:2px 0 0}
+#hoy .pdfs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#hoy .pdfs a,#hoy .pdfs span{font-size:14.5px;line-height:1.3;padding:2px 9px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--acc) 7%,var(--card));text-decoration:none;color:var(--ink)}
+#hoy .pdfs a:hover{border-color:var(--acc)}
+#hoy .ses.semana .tit{font-size:17px}
+#hoy .ses.pend .tit{font-weight:400;font-style:italic;color:var(--muted)}
+#hoy .aviso{margin:12px 0 0;font-style:italic;color:var(--muted)}
+#hoy .nota{margin:10px 0 0;font-size:16px;color:var(--gold);font-weight:700}
+@media (max-width:620px){#hoy .ses{grid-template-columns:1fr}#hoy .hora{font-size:16px}#hoy .fecha-dia{flex-basis:100%;order:-1}}
 </style>
 </head>
 <body>
@@ -159,6 +184,7 @@ header .dentro>.texto{grid-area:texto}
 </header>
 
 <nav class="indice" aria-label="Seiciones">
+  <a href="#hoy" class="c-gold">Clases de güei</a>
   <a href="#eso1" class="c-plum">1u ESO</a>
   <a href="#eso4" class="c-green">4u ESO</a>
   <a href="#mat1" class="c-teal">Matemátiques I</a>
@@ -167,6 +193,19 @@ header .dentro>.texto{grid-area:texto}
   <a href="#personal" class="c-gold">Personal</a>
   <a href="#otros" class="c-muted" id="indice-otros" hidden>Otros</a>
 </nav>
+
+<section id="hoy" class="c-gold" hidden>
+  <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">IES Emilio Alarcos</span><h2>Clases de güei</h2></div></div>
+  <div class="dia">
+    <div class="barra">
+      <button type="button" class="flecha" id="hoy-ant" aria-label="Día anterior">‹</button>
+      <div class="fecha-dia" id="hoy-fecha" aria-live="polite"></div>
+      <button type="button" id="hoy-hoy">Güei</button>
+      <button type="button" class="flecha" id="hoy-sig" aria-label="Día siguiente">›</button>
+    </div>
+    <div id="hoy-cuerpo"></div>
+  </div>
+</section>
 
 <section id="eso1" class="c-plum">
   <div class="sec-cab"><svg class="mini" aria-hidden="true"><use href="#tri"/></svg><div><span class="nivel">1u ESO</span><h2>Matemátiques</h2></div></div>
@@ -256,7 +295,7 @@ header .dentro>.texto{grid-area:texto}
   function filtrar(){
     var t = norm(q.value.trim()), total = 0;
     document.querySelectorAll('section').forEach(function(sec){
-      if (sec.id === 'otros' && !sec.querySelector('.repo')) return;
+      if (sec.id === 'hoy' || (sec.id === 'otros' && !sec.querySelector('.repo'))) return;
       var visibles = 0, secTxt = norm(sec.querySelector('.sec-cab').textContent);
       sec.querySelectorAll('.rejilla > li').forEach(function(li){
         var r = li.querySelector('.repo');
@@ -314,6 +353,74 @@ header .dentro>.texto{grid-area:texto}
       filtrar();
     })
     .catch(function(){ /* sin conexión con GitHub: la portada funciona igual */ });
+})();
+</script>
+<script>
+/* Clases de güei: lee clases.json (lo escribe Programación de sesiones/clases_de_hoy.py) */
+(function(){
+  var DS = ['domingu','llunes','martes','miércoles','xueves','vienres','sábadu'];
+  var MS = ['xineru','febreru','marzu','abril','mayu','xunu','xunetu','agostu','setiembre','ochobre','payares','avientu'];
+  var LD = ['D','L','M','X','J','V','S'];
+  var sec = document.getElementById('hoy'), cuerpo = document.getElementById('hoy-cuerpo'), etq = document.getElementById('hoy-fecha');
+  var bAnt = document.getElementById('hoy-ant'), bSig = document.getElementById('hoy-sig'), bHoy = document.getElementById('hoy-hoy');
+  var D, lectivos = [], actual;
+  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fecha(k){ var p = k.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function bonita(k){ var d = fecha(k), m = MS[d.getMonth()]; return DS[d.getDay()] + ' ' + d.getDate() + (/^[aeiou]/.test(m) ? ' d\'' : ' de ') + m; }
+  function esc(t){ var e = document.createElement('div'); e.textContent = t || ''; return e.innerHTML; }
+  function enlace(ruta, pdf){
+    var nom = esc(pdf.replace(/\.pdf$/i, ''));
+    if (!D.onedrive) return '<span>' + nom + '</span>';
+    var url = D.onedrive.replace(/\/$/, '') + '/' + (ruta + '/' + pdf).split('/').map(encodeURIComponent).join('/');
+    return '<a href="' + url + '" target="_blank" rel="noopener">' + nom + '</a>';
+  }
+  function cerca(k, paso){   // siguiente o anterior día lectivo
+    for (var i = 0; i < lectivos.length; i++){
+      if (paso > 0 && lectivos[i] > k) return lectivos[i];
+      if (paso < 0 && lectivos[lectivos.length - 1 - i] < k) return lectivos[lectivos.length - 1 - i];
+    }
+    return null;
+  }
+  function pinta(k){
+    actual = k;
+    var hoy = iso(new Date()), d = D.dias[k], h = '';
+    etq.innerHTML = esc(bonita(k).replace(/^./, function(c){ return c.toUpperCase(); })) + '<small>' +
+      (k === hoy ? 'güei' : k === iso(new Date(Date.now() + 864e5)) ? 'mañana' : k === iso(new Date(Date.now() - 864e5)) ? 'ayeri' : '&nbsp;') + '</small>';
+    if (!d || d.no){
+      h = '<p class="aviso">' + (k === hoy ? 'Güei nun' : 'Nun') + ' hai clase' + (d ? ': ' + esc(d.no) : (fecha(k).getDay() % 6 === 0 ? ': fin de selmana' : '')) + '.</p>';
+      var s = cerca(k, 1); if (s) h += '<p class="aviso">La próxima: <button type="button" data-ir="' + s + '">' + esc(bonita(s)) + '</button></p>';
+    } else {
+      var dl = LD[fecha(k).getDay()], filas = [];
+      d.clases.forEach(function(c){ filas.push({g: c.g, c: c}); });
+      d.pendientes.forEach(function(g){ filas.push({g: g, c: null}); });
+      function hora(g){ return (D.grupos[g].horas || {})[dl] || ''; }
+      filas.sort(function(a, b){
+        var ha = hora(a.g) || '99:99', hb = hora(b.g) || '99:99';
+        if (ha.length < 5) ha = '0' + ha; if (hb.length < 5) hb = '0' + hb;
+        return ha < hb ? -1 : ha > hb ? 1 : (a.c && a.c.semana ? 1 : 0) - (b.c && b.c.semana ? 1 : 0);
+      });
+      h = '<ul class="lista">' + filas.map(function(f){
+        var G = D.grupos[f.g], c = f.c, cls = 'ses c-' + G.color + (c ? (c.semana ? ' semana' : '') : ' pend');
+        var t = c ? esc(c.titulo) : 'Entá nun hai sesión preparada';
+        var sub = c ? (c.semana ? 'Material d\'apoyu de la selmana (' + fecha(c.rango[0]).getDate() + '–' + fecha(c.rango[1]).getDate() + ')' : esc(c.sub)) : '';
+        return '<li class="' + cls + '"><div class="hora">' + (hora(f.g) || '') + '</div><div><span class="grupo">' + esc(G.nombre) + ' · ' + esc(G.grupo) + '</span>' +
+          '<div class="tit">' + t + '</div>' + (sub ? '<p class="sub">' + sub + '</p>' : '') +
+          (c && c.pdfs.length ? '<div class="pdfs">' + c.pdfs.map(function(p){ return enlace(c.ruta, p); }).join('') + '</div>' : '') + '</div></li>';
+      }).join('') + '</ul>';
+      (d.notas || []).forEach(function(n){ h += '<p class="nota">' + esc(n) + '</p>'; });
+    }
+    cuerpo.innerHTML = h;
+    bAnt.disabled = !cerca(k, -1); bSig.disabled = !cerca(k, 1); bHoy.disabled = k === hoy;
+  }
+  cuerpo.addEventListener('click', function(e){ var b = e.target.closest('[data-ir]'); if (b) pinta(b.dataset.ir); });
+  bAnt.addEventListener('click', function(){ var k = cerca(actual, -1); if (k) pinta(k); });
+  bSig.addEventListener('click', function(){ var k = cerca(actual, 1); if (k) pinta(k); });
+  bHoy.addEventListener('click', function(){ pinta(iso(new Date())); });
+  fetch('clases.json', {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(j){
+    D = j; lectivos = Object.keys(D.dias).filter(function(k){ return !D.dias[k].no; }).sort();
+    var m = /[?&]dia=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    sec.hidden = false; pinta(m ? m[1] : iso(new Date()));
+  }).catch(function(){ /* sin clases.json: la sección no sale */ });
 })();
 </script>
 </body>
